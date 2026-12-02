@@ -7,7 +7,7 @@ Boutique web de démonstration construite avec Python, Flask, HTML, CSS et JavaS
 - Catégories, recherche et affichage des images/prix
 - Panier côté navigateur (ajout, retrait, quantité)
 - Commande enregistrée dans SQLite
-- Paiement **simulé** : aucune carte bancaire n'est demandée
+- Paiement **simulé** avec une carte de démonstration (valeurs fictives en lecture seule)
 
 ## Installation (Windows)
 1. Installer Python 3.
@@ -41,4 +41,4 @@ Documentation : https://dummyjson.com/docs/products
 ## À savoir
 DummyJSON contient des données fictives de démonstration : ce ne sont pas les stocks ni les prix réels de Pull&Bear ou d'une autre boutique. Les requêtes POST/PUT/DELETE de cette API sont simulées et ne conservent pas les modifications côté serveur. Les commandes de ce projet sont sauvegardées localement dans `fashion_store.db`.
 
-Pour une vraie boutique, il faudra une API de catalogue autorisée, un serveur hébergé, des comptes sécurisés, et une intégration de paiement conforme. Ne collecte jamais de données bancaires dans cette version pédagogique.
+Pour une vraie boutique, il faudra une API de catalogue autorisée, un serveur hébergé, des comptes sécurisés, et une intégration de paiement conforme. La carte affichée (4242 4242 4242 4242, expiration 12/30, CVV 123) est entièrement fictive et en lecture seule. Ces valeurs ne sont pas envoyées au serveur ni enregistrées. Ne demande et ne saisis jamais de vraies données bancaires dans cette version pédagogique.

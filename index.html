@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATELIER — Fashion Store</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="/">ATELIER<span>.</span></a>
+  <nav><a href="#shop">NOUVEAUTÉS</a><a href="#shop">COLLECTION</a><a href="#about">À PROPOS</a></nav>
+  <button class="cart-open" id="cartOpen">PANIER <span id="cartCount">0</span></button>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">COLLECTION 2026 · STYLE EVERY DAY</p>
+    <h1>Ton style.<br><em tes choix.</em></h1>
+    <p class="hero-desc">Des essentiels faciles à porter. Découvre ta prochaine tenue.</p>
+    <a class="dark-button" href="#shop">DÉCOUVRIR LA COLLECTION</a>
+  </div>
+  <div class="hero-art">
+    <div class="hero-circle"></div>
+    <div class="hero-label">NEW<br>SEASON</div>
+    <div class="hero-caption">LESS, BUT<br>BETTER.</div>
+  </div>
+</section>
+
+<main id="shop" class="shop">
+  <div class="section-heading">
+    <div><p class="eyebrow">SÉLECTION ATELIER</p><h2>Les essentiels</h2></div>
+    <p class="muted">Pièces sélectionnées pour ton quotidien.</p>
+  </div>
+  <div class="filters">
+    <input id="searchInput" type="search" placeholder="Rechercher un article...">
+    <select id="categorySelect">
+      <option value="">Toutes les catégories</option>
+      {% for category in categories %}
+      <option value="{{ category }}">{{ category.replace('-', ' ').title() }}</option>
+      {% endfor %}
+    </select>
+    <button id="searchButton" class="dark-button small">RECHERCHER</button>
+  </div>
+  <p id="status" class="status">Chargement des produits depuis l'API...</p>
+  <div id="productGrid" class="product-grid"></div>
+</main>
+
+<section id="about" class="about">
+  <p class="eyebrow">ATELIER ONLINE</p>
+  <h2>Simple pieces.<br>Strong style.</h2>
+  <p>Projet pédagogique de boutique en ligne réalisé avec Python, Flask et une API de démonstration.</p>
+</section>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-head"><h2>Ton panier</h2><button id="cartClose" class="x-button">×</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-bottom">
+    <div class="total-line"><span>Total estimé</span><strong id="cartTotal">$0.00</strong></div>
+    <button id="checkoutOpen" class="dark-button full">PASSER LA COMMANDE</button>
+    <p class="tiny">Prix de démonstration en USD, fournis par l'API.</p>
+  </div>
+</aside>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-card">
+    <button id="checkoutClose" class="x-button modal-x">×</button>
+    <p class="eyebrow">DERNIÈRE ÉTAPE</p><h2>Finaliser la commande</h2>
+    <form id="checkoutForm">
+      <label>Nom complet<input name="name" required maxlength="80" placeholder="Ton nom"></label>
+      <label>Email<input name="email" type="email" required maxlength="120" placeholder="nom@example.com"></label>
+      <label>Méthode de paiement
+        <select name="payment_method"><option>Carte bancaire — simulation</option><option>Paiement à la livraison (démo)</option></select>
+      </label>
+      <section class="demo-payment" aria-label="Carte de paiement de démonstration">
+        <div class="demo-payment-head"><strong>CARTE DE DÉMONSTRATION</strong><span>DEMO ONLY</span></div>
+        <label>Numéro de carte<input type="text" value="4242 4242 4242 4242" readonly></label>
+        <div class="demo-payment-row">
+          <label>Expiration<input type="text" value="12/30" readonly></label>
+          <label>Clé de sécurité (CVV)<input type="text" value="123" readonly></label>
+        </div>
+        <label>Nom du titulaire<input type="text" value="CLIENT DEMO" readonly></label>
+        <p class="tiny">Valeurs fictives affichées pour la démonstration. Ne saisis jamais tes vraies informations bancaires.</p>
+      </section>
+      <button class="dark-button full" type="submit">SIMULER LE PAIEMENT</button>
+    </form>
+    <p id="checkoutMessage" class="status"></p>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
